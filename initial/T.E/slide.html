@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slides – Argao, Cebu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<style>
+.deck{border:3px double var(--ink);padding:6px;background:#f6ecd0;box-shadow:5px 5px 0 rgba(59,42,26,.35)}
+.stage{position:relative;aspect-ratio:16/9;background:#2c1f14;border:1px solid var(--ink);overflow:hidden;touch-action:pan-y;user-select:none}
+.stage img.s{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.stage img.s.on{opacity:1}
+.stage:fullscreen{background:#000;border:0}
+.arrow2{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:2px solid var(--gold);background:rgba(59,42,26,.78);color:var(--paper);font-size:1.6rem;line-height:1;cursor:pointer;z-index:3;transition:background .15s,opacity .2s;opacity:.85}
+.arrow2:hover{background:var(--blood);opacity:1}
+.arrow2:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.arrow2[disabled]{opacity:.25;cursor:default}
+.l2{left:10px}.r2{right:10px}
+.count{position:absolute;right:10px;bottom:10px;z-index:3;font-family:'IM Fell English SC',serif;letter-spacing:.1em;padding:.15rem .7rem;background:rgba(59,42,26,.82);color:var(--paper);border:1px solid var(--gold);font-size:.95rem}
+.fsbtn{position:absolute;left:10px;bottom:10px;z-index:3;font:inherit;font-family:'IM Fell English SC',serif;letter-spacing:.08em;padding:.15rem .7rem;background:rgba(59,42,26,.82);color:var(--paper);border:1px solid var(--gold);font-size:.95rem;cursor:pointer}
+.fsbtn:hover{background:var(--blood)}
+.fsbtn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.progress{height:4px;background:rgba(59,42,26,.25)}
+.progress i{display:block;height:100%;width:12.5%;background:var(--blood);transition:width .35s}
+.caption{text-align:center;font-style:italic;margin:.8rem 0 .6rem}
+.thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:.4rem;margin:.6rem 0 0}
+.thumb{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid var(--ink);opacity:.65;transition:opacity .15s,border-color .15s,transform .15s}
+.thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.thumb:hover{opacity:1;transform:translateY(-2px)}
+.thumb[aria-current="true"]{opacity:1;border-color:var(--blood);box-shadow:0 0 0 2px var(--gold)}
+.thumb:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.dlbox{text-align:center;margin:1.8rem 0 .2rem;padding:1rem;border:1px dashed var(--ink);background:#f6ecd0}
+.dlbox h2{font-family:'IM Fell English SC',serif;font-weight:400;letter-spacing:.15em;color:var(--blood);font-size:1.2rem;margin:0 0 .4rem}
+.dl{display:inline-block;font-family:'IM Fell English SC',serif;font-size:1.1rem;letter-spacing:.06em;padding:.5rem 1.4rem;background:var(--blood);color:var(--paper);border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;text-decoration:none;transition:background .15s}
+.dl:hover{background:var(--ink)}
+.dl:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.dlbox p{margin:.6rem 0 0;font-size:.95rem;font-style:italic}
+@media(max-width:620px){.thumbs{grid-template-columns:repeat(4,1fr)}.arrow2{width:36px;height:36px;font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){.stage img.s,.progress i,.thumb{transition:none}}
+</style>
+</head>
+<body>
+<div class="sheet"><div class="sheet-in">
+  <header>
+    <p class="kicker">Presentation</p>
+    <h1>Slides</h1>
+    <p class="sub">Argao, Cebu: Where the Old Ways Still Taste Alive</p>
+    <div class="hablon" aria-hidden="true"></div>
+  </header>
+
+  <div class="deck">
+    <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Argao slideshow. Use the left and right arrow keys to change slides.">
+      <img class="s on" src="slide1.jpg" alt="Argao, Cebu: Heritage, Nature and Culture of a Southern Cebu Town">
+      <img class="s" src="slide2.jpg" alt="A coastal town 67 km south of Cebu City" loading="lazy">
+      <img class="s" src="slide3.jpg" alt="Heritage centers on the old church and plaza" loading="lazy">
+      <img class="s" src="slide4.jpg" alt="Four signature crafts and flavors" loading="lazy">
+      <img class="s" src="slide5.jpg" alt="Nature waits in the hills" loading="lazy">
+      <img class="s" src="slide6.jpg" alt="Visit in September for La Torta Festival" loading="lazy">
+      <img class="s" src="slide7.jpg" alt="Getting there takes 2 to 3 hours" loading="lazy">
+      <img class="s" src="slide8.jpg" alt="Come hungry, stay for the stories" loading="lazy">
+
+      <button class="arrow2 l2" id="prev" type="button" aria-label="Previous slide">&#8249;</button>
+      <button class="arrow2 r2" id="next" type="button" aria-label="Next slide">&#8250;</button>
+      <button class="fsbtn" id="fs" type="button">Full screen</button>
+      <span class="count" id="count" aria-live="polite">1 / 8</span>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  </div>
+
+  <p class="caption" id="cap">Argao, Cebu: Heritage, Nature and Culture of a Southern Cebu Town</p>
+
+  <div class="thumbs" id="thumbs" role="group" aria-label="Slide thumbnails"></div>
+
+  <div class="dlbox">
+    <h2>Download the presentation</h2>
+    <a class="dl" href="Argao-Cebu-Where-the-Old-Ways-Still-Taste-Alive.pdf" download>Download as PDF</a>
+    <p>The PDF has clickable buttons: next, previous, numbered slides and "Read more" links.</p>
+  </div>
+
+  <a class="back" href="index.html">Back to Home</a>
+</div></div>
+
+<script>
+const titles=["Argao, Cebu: Heritage, Nature and Culture of a Southern Cebu Town","A coastal town 67 km south of Cebu City","Heritage centers on the old church and plaza","Four signature crafts and flavors","Nature waits in the hills","Visit in September for La Torta Festival","Getting there takes 2 to 3 hours","Come hungry, stay for the stories"];
+const imgs=[...document.querySelectorAll('.stage img.s')],N=imgs.length;
+const stage=document.getElementById('stage'),count=document.getElementById('count'),cap=document.getElementById('cap'),bar=document.getElementById('bar'),
+      prev=document.getElementById('prev'),next=document.getElementById('next'),thumbs=document.getElementById('thumbs');
+let cur=0;
+
+imgs.forEach((im,i)=>{
+  const t=document.createElement('button');t.className='thumb';t.type='button';t.setAttribute('aria-label','Go to slide '+(i+1)+': '+titles[i]);
+  const ti=document.createElement('img');ti.src=im.getAttribute('src');ti.alt='';ti.loading='lazy';t.appendChild(ti);
+  t.addEventListener('click',()=>go(i));thumbs.appendChild(t);
+});
+
+function go(n){
+  cur=Math.max(0,Math.min(N-1,n));
+  imgs.forEach((im,i)=>im.classList.toggle('on',i===cur));
+  [...thumbs.children].forEach((t,i)=>t.setAttribute('aria-current',String(i===cur)));
+  count.textContent=(cur+1)+' / '+N;
+  cap.textContent=titles[cur];
+  bar.style.width=((cur+1)/N*100)+'%';
+  prev.disabled=cur===0;next.disabled=cur===N-1;
+}
+prev.addEventListener('click',()=>go(cur-1));
+next.addEventListener('click',()=>go(cur+1));
+
+/* keyboard */
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){go(cur+1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){go(cur-1);}
+});
+
+/* swipe */
+let sx=null;
+stage.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;},{passive:true});
+stage.addEventListener('touchend',e=>{
+  if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;
+  if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));
+});
+
+/* full screen */
+const fs=document.getElementById('fs');
+fs.addEventListener('click',()=>{
+  if(document.fullscreenElement){document.exitFullscreen();}
+  else if(stage.requestFullscreen){stage.requestFullscreen();}
+});
+document.addEventListener('fullscreenchange',()=>{fs.textContent=document.fullscreenElement?'Exit full screen':'Full screen';});
+
+go(0);
+</script>
+</body>
+</html>

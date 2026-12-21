@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Argao, Cebu – A Heritage Town</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe2c3;--paper2:#e4d1a6;--ink:#3b2a1a;--blood:#7a2e22;--gold:#a97b2c;--green:#3f6b5e;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font-family:'IM Fell English',Georgia,serif;font-size:1.15rem;line-height:1.7;
+background-color:var(--paper);
+background-image:radial-gradient(ellipse at center,transparent 55%,rgba(110,70,25,.35) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .27 0 0 0 0 .1 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+background-attachment:fixed}
+.sheet{max-width:880px;margin:1.5rem auto;padding:.7rem;border:3px double var(--ink);background:rgba(255,248,226,.25)}
+.sheet-in{border:1px solid var(--ink);padding:1.5rem clamp(1rem,4vw,2.5rem) 2rem}
+.masthead{text-align:center}
+.kicker{font-family:'IM Fell English SC',serif;letter-spacing:.18em;font-size:.95rem;color:var(--blood);margin:0}
+h1{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(3.2rem,11vw,6.2rem);line-height:1;margin:.3rem 0;color:var(--ink)}
+.sub{font-style:italic;margin:0 0 .5rem}
+.hablon{height:14px;margin:1rem 0;border-block:1px solid var(--ink);
+background:repeating-linear-gradient(90deg,var(--blood) 0 10px,var(--paper) 10px 14px,var(--green) 14px 24px,var(--paper) 24px 28px,var(--gold) 28px 38px,var(--paper) 38px 42px)}
+.scene svg{display:block;width:100%;height:auto;border:1px solid var(--ink);background:#ead7a8}
+
+/* Researchers */
+.team{margin:1.8rem auto;max-width:520px}
+.team-title{font-family:'IM Fell English SC',serif;text-align:center;letter-spacing:.2em;color:var(--blood);margin:0 0 .4rem;font-size:1.1rem}
+.team-intro{text-align:center;font-style:italic;margin:0 auto 1rem;max-width:46ch;font-size:1.05rem}
+.stage{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;padding:.5rem 2.4rem;perspective:1200px}
+.pcard{position:relative;height:340px;cursor:pointer;transform-style:preserve-3d;transition:transform .6s;outline-offset:4px}
+.pcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f6ecd0;border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:-7px;padding:1.2rem 1.4rem;box-shadow:5px 5px 0 rgba(59,42,26,.35);display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.back{transform:rotateY(180deg);align-items:stretch;text-align:left;background-image:repeating-linear-gradient(transparent 0 31px,rgba(122,46,34,.2) 31px 32px)}
+.portrait{width:104px;height:128px;border-radius:50%/45%;border:3px double var(--ink);background:radial-gradient(circle at 50% 38%,#d8bf8c 0 28%,#c9a96c 29% 100%);display:grid;place-items:center;font-family:'Pinyon Script',cursive;font-size:3rem;color:var(--blood);margin:.2rem 0 .6rem;overflow:hidden;padding:0}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:sepia(.3) contrast(1.05)}
+.pname{font-size:1.4rem;line-height:1.2}
+.pmeta{font-size:1rem;margin:.1rem 0;overflow-wrap:anywhere}
+.pmeta b,.back b{font-family:'IM Fell English SC',serif;font-weight:400;color:var(--blood);margin-right:.3rem}
+.hint{margin-top:auto;font-style:italic;font-size:.95rem;color:var(--blood)}
+.back h3{font-family:'IM Fell English SC',serif;font-weight:400;letter-spacing:.15em;color:var(--blood);text-align:center;margin:0 0 .4rem}
+.back p{margin:.2rem 0;font-size:1.02rem;line-height:1.55}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:2px solid var(--ink);background:var(--paper2);color:var(--ink);font:inherit;font-size:1.2rem;line-height:1;cursor:pointer;z-index:2}
+.arrow:hover{background:var(--blood);color:var(--paper)}
+.arrow:focus-visible,.dot:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.prev{left:0}.next{right:0}
+.dots{display:flex;justify-content:center;gap:.6rem;margin-top:.6rem}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:transparent;padding:0;cursor:pointer}
+.dot[aria-current="true"]{background:var(--blood);border-color:var(--blood)}
+@media(prefers-reduced-motion:reduce){.pcard{transition:none}.track{scroll-behavior:auto}}
+
+/* Abstract (clickable, opens paper.html) */
+.abstract{margin:2rem 0;padding:1.4rem 1.6rem 1.6rem;border:2px solid var(--blood);outline:1px solid var(--blood);outline-offset:4px;position:relative}
+.abstract h2{font-family:'IM Fell English SC',serif;font-weight:400;letter-spacing:.2em;text-align:center;margin:0 0 .6rem;color:var(--blood);font-size:1.5rem}
+.abstract h2::after{content:"❦";display:block;letter-spacing:0;color:var(--gold);font-size:1.3rem}
+.abstract p{margin:.5rem 0;text-align:justify;hyphens:auto}
+.abstract p:first-of-type::first-letter{font-family:'Pinyon Script',cursive;float:left;font-size:4.2rem;line-height:.8;padding:.3rem .5rem 0 0;color:var(--blood)}
+.abstract-link{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.abstract-link .abstract{transition:transform .2s,box-shadow .2s,background .2s}
+.abstract-link:hover .abstract{transform:translateY(-3px);background:rgba(255,248,226,.6);box-shadow:5px 6px 0 rgba(122,46,34,.3)}
+.abstract-link:focus-visible{outline:3px solid var(--green);outline-offset:6px}
+.abstract .readmore{text-align:right;margin:.8rem 0 0;font-family:'IM Fell English SC',serif;letter-spacing:.12em;color:var(--blood)}
+.abstract-link:hover .readmore{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.abstract-link .abstract{transition:none}}
+
+/* More about Argao (elegant plates) */
+.more{margin:2rem 0}
+.more h2{font-family:'IM Fell English SC',serif;font-weight:400;letter-spacing:.2em;text-align:center;margin:0 0 .3rem;color:var(--blood);font-size:1.5rem}
+.more h2::after{content:"❦";display:block;letter-spacing:0;color:var(--gold);font-size:1.3rem}
+.more .intro{text-align:center;font-style:italic;margin:0 auto 1rem;max-width:56ch}
+.factctl{text-align:center;margin:0 0 1.2rem}
+.factctl button{font:inherit;font-family:'IM Fell English SC',serif;letter-spacing:.12em;font-size:.95rem;padding:.35rem 1.1rem;background:transparent;color:var(--blood);border:1px solid var(--blood);outline:1px solid var(--blood);outline-offset:3px;cursor:pointer;transition:background .2s,color .2s}
+.factctl button:hover{background:var(--blood);color:var(--paper)}
+.factctl button:focus-visible,.showmap:focus-visible,.fhead:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;align-items:start}
+.fact{position:relative;background:linear-gradient(180deg,#f9f0d6,#f1e2bd);border:1px solid var(--ink);box-shadow:3px 4px 0 rgba(59,42,26,.22);transition:transform .25s,box-shadow .25s,border-color .25s}
+.fact::before{content:"";position:absolute;inset:5px;border:1px solid rgba(169,123,44,.7);pointer-events:none;transition:border-color .25s}
+.fact:hover{transform:translateY(-3px);box-shadow:5px 8px 0 rgba(59,42,26,.25)}
+.fact.open{border-color:var(--blood);box-shadow:5px 7px 0 rgba(122,46,34,.28)}
+.fact.open::before{border-color:var(--blood)}
+.fh{margin:0;font:inherit}
+.fhead{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center;width:100%;padding:1.1rem 1.1rem 1.1rem 1.2rem;cursor:pointer}
+.ico{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:radial-gradient(circle at 50% 35%,#fbf3da,#ead9b0);display:grid;place-items:center;color:var(--blood);transition:background .25s,color .25s,border-color .25s}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fact.open .ico,.fhead:hover .ico{background:var(--blood);color:var(--paper);border-color:var(--blood)}
+.fno{display:block;font-family:'IM Fell English SC',serif;font-size:.8rem;letter-spacing:.28em;color:var(--gold)}
+.ftitle{display:block;font-family:'IM Fell English SC',serif;letter-spacing:.06em;color:var(--blood);font-size:1.15rem;line-height:1.25;margin:.05rem 0 .15rem}
+.teaser{display:block;font-size:.98rem;font-style:italic;line-height:1.4}
+.chev{width:30px;height:30px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:transform .35s,background .25s,color .25s}
+.chev svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fact.open .chev{transform:rotate(180deg);background:var(--ink);color:var(--paper)}
+.fbody{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s ease,visibility 0s .45s}
+.fact.open .fbody{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.fclip{overflow:hidden;min-height:0}
+.fpad{padding:0 1.3rem 1.3rem;margin:0 .1rem}
+.fpad::before{content:"✦";display:block;text-align:center;color:var(--gold);font-size:.8rem;line-height:1;margin:0 0 .8rem;background:linear-gradient(90deg,transparent,rgba(169,123,44,.0)) ;border-top:1px solid rgba(169,123,44,.6);padding-top:.6rem}
+.fpad p{margin:0 0 .8rem;font-size:1.03rem;line-height:1.6}
+.qf{list-style:none;margin:0 0 1rem;padding:.6rem .9rem;background:rgba(169,123,44,.1);border-left:3px solid var(--gold)}
+.qf li{display:flex;align-items:baseline;gap:.5rem;font-size:.98rem;line-height:1.5;padding:.15rem 0}
+.qf b{display:flex;flex:1 1 auto;align-items:baseline;gap:.4rem;font-family:'IM Fell English SC',serif;font-weight:400;color:var(--blood);white-space:nowrap}
+.qf b::after{content:"";flex:1;min-width:.8rem;border-bottom:1px dotted rgba(59,42,26,.55);transform:translateY(-.2em)}
+.qf span{flex:0 1 62%;text-align:right}
+.maps{display:flex;flex-wrap:wrap;gap:.5rem}
+.showmap{font:inherit;font-family:'IM Fell English SC',serif;letter-spacing:.06em;font-size:.95rem;display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .8rem;background:transparent;color:var(--ink);border:1px solid var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.showmap svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.showmap:hover{background:var(--ink);color:var(--paper)}
+.tip{margin-top:1.6rem;padding:.7rem 1rem;border:1px dashed var(--ink);background:#f6ecd0;font-size:1.02rem}
+.tip b{font-family:'IM Fell English SC',serif;font-weight:400;color:var(--blood);margin-right:.3rem}
+@media(max-width:620px){.facts{grid-template-columns:1fr}.fhead{gap:.7rem;padding:1rem .8rem 1rem 1rem}}
+@media(prefers-reduced-motion:reduce){.fact,.fbody,.chev,.ico{transition:none}}
+
+/* Photos inside plates */
+.pic{margin:0 0 .9rem}
+.pic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;padding:3px;background:#f6ecd0;border:1px solid var(--ink);filter:sepia(.25) contrast(1.03)}
+.pic figcaption{font-style:italic;font-size:.9rem;text-align:center;margin-top:.3rem}
+.pic-pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:0 0 .9rem}
+.pic-pair .pic{margin:0}
+.pic-pair img{aspect-ratio:1/1}
+
+/* Map of Argao */
+.mapsec{margin:2rem 0}
+.mapsec h2{font-family:'IM Fell English SC',serif;font-weight:400;letter-spacing:.2em;text-align:center;margin:0 0 .3rem;color:var(--blood);font-size:1.5rem}
+.mapsec h2::after{content:"❦";display:block;letter-spacing:0;color:var(--gold);font-size:1.3rem}
+.mapsec .intro{text-align:center;font-style:italic;margin:0 auto 1rem;max-width:56ch}
+.chips-label{font-family:'IM Fell English SC',serif;font-weight:400;letter-spacing:.2em;text-align:center;color:var(--blood);margin:0 0 .6rem;font-size:1.15rem}
+.chips-label::before,.chips-label::after{content:"✦";color:var(--gold);margin:0 .6rem;letter-spacing:0;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem}
+.chip{font:inherit;font-family:'IM Fell English SC',serif;font-size:1rem;padding:.35rem .8rem;background:var(--paper2);color:var(--ink);border:2px solid var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.chip:hover,.chip[aria-pressed="true"]{background:var(--blood);color:var(--paper)}
+.chip:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.mapframe{position:relative;border:3px double var(--ink);padding:6px;background:#f6ecd0;box-shadow:5px 5px 0 rgba(59,42,26,.35)}
+.mapframe iframe{display:block;width:100%;height:420px;border:1px solid var(--ink);filter:sepia(.35) saturate(.9) contrast(1.02)}
+.mapnote{text-align:center;font-size:1rem;margin:.7rem 0 0}
+@media(max-width:620px){.mapframe iframe{height:340px}}
+
+/* Tap the map: travel time */
+.maptap{position:absolute;inset:6px;display:flex;align-items:flex-end;justify-content:center;padding:0 0 1rem;background:transparent;border:0;cursor:pointer;transition:opacity .25s}
+.maptap span{font-family:'IM Fell English SC',serif;font-size:1.05rem;letter-spacing:.04em;padding:.5rem 1rem;background:var(--ink);color:var(--paper);border:2px solid var(--gold);box-shadow:3px 3px 0 rgba(0,0,0,.3);text-align:center;max-width:90%}
+.maptap:hover span{background:var(--blood)}
+.maptap:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.maptap.off{opacity:0;pointer-events:none}
+.travel{position:relative;margin-top:1rem;padding:1rem 1.4rem 1.1rem;background:#f6ecd0;border:2px solid var(--blood);outline:1px solid var(--blood);outline-offset:4px}
+.travel[hidden]{display:none}
+.travel h3{font-family:'IM Fell English SC',serif;font-weight:400;letter-spacing:.1em;color:var(--blood);margin:0 2rem .3rem 0;font-size:1.25rem}
+.travel p{margin:.3rem 0}
+.tlive{font-style:italic}
+.tsmall{font-size:.95rem;font-style:italic;opacity:.85}
+.tclose{position:absolute;top:.4rem;right:.5rem;width:32px;height:32px;border:2px solid var(--ink);background:var(--paper2);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
+.tclose:hover{background:var(--blood);color:var(--paper)}
+.tbtns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.tbtns a{font-family:'IM Fell English SC',serif;padding:.4rem .9rem;background:var(--paper2);color:var(--ink);border:2px solid var(--ink);text-decoration:none;transition:background .15s,color .15s}
+.tbtns a:hover{background:var(--blood);color:var(--paper)}
+.tbtns a:focus-visible,.tclose:focus-visible,.travelbtn:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.travelbtn{font:inherit;font-family:'IM Fell English SC',serif;font-size:1rem;padding:.3rem .8rem;margin-right:.8rem;background:var(--paper2);color:var(--ink);border:2px solid var(--ink);cursor:pointer}
+.travelbtn:hover{background:var(--blood);color:var(--paper)}
+@media(prefers-reduced-motion:reduce){.maptap{transition:none}}
+
+/* Five buttons */
+.links{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem}
+.links a{font-family:'IM Fell English SC',serif;font-size:1.05rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.9rem .4rem;background:var(--paper2);color:var(--ink);border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;text-decoration:none;transition:background .15s,color .15s}
+.links a:hover{background:var(--blood);color:var(--paper)}
+.links a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.links svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.links{grid-template-columns:repeat(2,1fr)}.links>:last-child{grid-column:1/-1}}
+footer{text-align:center;font-style:italic;margin-top:2rem;font-size:1rem}
+</style>
+</head>
+<body>
+<div class="sheet"><div class="sheet-in">
+
+  <header class="masthead">
+    <p class="kicker">Heritage &amp; Culture of Southern Cebu</p>
+    <h1>Argao, Cebu</h1>
+    <p class="sub">A town of old stone, mountain legends and golden torta</p>
+    <div class="hablon" aria-hidden="true"></div>
+  </header>
+
+  <div class="scene">
+    <svg viewBox="0 0 800 260" role="img" aria-label="Engraving-style view of Mount Lantoy and the Argao church bell tower under a rayed sun">
+      <g stroke="#a97b2c" stroke-width="2" opacity=".55">
+        <path d="M400 150 L60 0M400 150 L200 0M400 150 L340 0M400 150 L460 0M400 150 L600 0M400 150 L740 0"/>
+      </g>
+      <circle cx="400" cy="150" r="52" fill="#d9a441" stroke="#3b2a1a" stroke-width="2"/>
+      <path d="M0 200 L120 110 L190 150 L290 80 L400 200Z" fill="#6f7f66" stroke="#3b2a1a" stroke-width="2"/>
+      <path d="M440 200 L560 90 L610 120 L680 60 L800 200Z" fill="#587463" stroke="#3b2a1a" stroke-width="2"/>
+      <g fill="#7a2e22" stroke="#3b2a1a" stroke-width="2">
+        <rect x="330" y="105" width="44" height="95"/><path d="M324 105 L352 70 L380 105Z"/>
+        <rect x="374" y="150" width="90" height="50"/><path d="M368 150 L419 120 L470 150Z"/>
+      </g>
+      <g stroke="#3b2a1a" stroke-width="3"><path d="M352 70V48M343 56h18"/></g>
+      <rect x="342" y="125" width="20" height="26" rx="10" fill="#3b2a1a"/>
+      <rect x="0" y="200" width="800" height="60" fill="#3f6b5e" stroke="#3b2a1a" stroke-width="2"/>
+      <g stroke="#efe2c3" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"><path d="M60 225q15-8 30 0t30 0M300 240q15-8 30 0t30 0M560 224q15-8 30 0t30 0"/></g>
+    </svg>
+  </div>
+
+  <section class="team" aria-label="Meet the researchers">
+    <h2 class="team-title">Meet the Researchers</h2>
+    <p class="team-intro">We are three students who studied the heritage and culture of Argao, Cebu. Swipe to meet each of us, then tap a card to get to know more about that person.</p>
+
+    <div class="stage">
+      <button class="arrow prev" type="button" aria-label="Previous researcher">&#8249;</button>
+      <div class="track" id="track">
+
+        <!-- RESEARCHER 1 -->
+        <div class="slide"><div class="pcard" role="button" tabindex="0" aria-pressed="false" aria-label="Researcher 1, tap to flip">
+          <div class="face front">
+            <div class="portrait"><img src="person1.jpg" alt="Photo of 李心妍"></div>
+            <div class="pname">李心妍</div>
+            <div class="pmeta"><b>ID:</b> 25101317</div>
+            <div class="pmeta"><b>Email:</b> s25101317@stu.edu.tw</div>
+            <div class="hint">Tap to know more</div>
+          </div>
+          <div class="face back">
+            <h3>About</h3>
+            <p><b>Role:</b> Researcher</p>
+            <p><b>Course:</b> Information Management</p>
+            <p><b>Hometown:</b> Talibon, Bohol</p>
+            <p><b>Hobbies:</b> Taking photos of beautiful scenery, singing, and eating sweets</p>
+            <p><b>Fun fact:</b> My favorite color is blue</p>
+          </div>
+        </div></div>
+
+        <!-- RESEARCHER 2 -->
+        <div class="slide"><div class="pcard" role="button" tabindex="0" aria-pressed="false" aria-label="Researcher 2, tap to flip">
+          <div class="face front">
+            <div class="portrait"><img src="person2.jpg" alt="Photo of 安向欣" style="object-position:50% 40%"></div>
+            <div class="pname">安向欣</div>
+            <div class="pmeta"><b>ID:</b> 25101320</div>
+            <div class="pmeta"><b>Email:</b> s25101320@stu.edu.tw</div>
+            <div class="hint">Tap to know more</div>
+          </div>
+          <div class="face back">
+            <h3>About</h3>
+            <p><b>Role:</b> Researcher</p>
+            <p><b>Course:</b> Information Management</p>
+            <p><b>Hometown:</b> Argao, Cebu</p>
+            <p><b>Hobbies:</b> Eating and sleeping</p>
+            <p><b>Fun fact:</b> None. Born to be mysterious</p>
+          </div>
+        </div></div>
+
+        <!-- RESEARCHER 3 -->
+        <div class="slide"><div class="pcard" role="button" tabindex="0" aria-pressed="false" aria-label="Researcher 3, tap to flip">
+          <div class="face front">
+            <div class="portrait"><img src="person3.jpg" alt="Photo of 柯潔思" style="object-position:50% 45%"></div>
+            <div class="pname">柯潔思</div>
+            <div class="pmeta"><b>ID:</b> 25101314</div>
+            <div class="pmeta"><b>Email:</b> s25101314@stu.edu.tw</div>
+            <div class="hint">Tap to know more</div>
+          </div>
+          <div class="face back">
+            <h3>About</h3>
+            <p><b>Role:</b> Researcher</p>
+            <p><b>Course:</b> Information Management</p>
+            <p><b>Hometown:</b> Argao, Cebu</p>
+            <p><b>Hobbies:</b> 送板</p>
+            <p><b>Fun fact:</b> Pay premium subscription to unlock</p>
+          </div>
+        </div></div>
+
+      </div>
+      <button class="arrow next" type="button" aria-label="Next researcher">&#8250;</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <a class="abstract-link" href="paper.html" aria-label="Abstract. Click to read the full paper about Argao">
+    <section class="abstract" aria-labelledby="abs">
+      <h2 id="abs">Abstract</h2>
+      <p>Argao is a heritage town in southern Cebu, about 67 km from Cebu City. Its Spanish-era Church of St. Michael the Archangel keeps one of the few surviving colonial pipe organs in the Philippines, while Mount Lantoy rises inland with caves, forest and the legend of Maria Cacao, the guardian of the mountain's cacao trees.</p>
+      <p>At the table, the town is known as the torta capital of the province, a tart baked from a recipe handed down since Spanish times and celebrated every September at La Torta Festival.</p>
+      <p class="readmore">Read the full paper <span aria-hidden="true">&rarr;</span></p>
+    </section>
+  </a>
+
+  <section class="more" aria-labelledby="more-h">
+    <h2 id="more-h">More About Argao</h2>
+    <p class="intro">A town about 67 km south of Cebu City, roughly two hours by road, set between the mountains and the sea. Tap a plate to open it.</p>
+
+    <p class="factctl"><button id="expall" type="button">Expand all</button></p>
+
+    <div class="facts">
+
+      <!-- I -->
+      <article class="fact">
+        <h3 class="fh"><button class="fhead" type="button" aria-expanded="false" aria-controls="fb1">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v4M10 4h4M7 22V12l5-5 5 5v10M3 22h18M10 22v-5a2 2 0 0 1 4 0v5"/></svg></span>
+          <span><span class="fno">No. I</span><span class="ftitle">Church of St. Michael the Archangel</span><span class="teaser">A Spanish colonial landmark with a rare pipe organ.</span></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button></h3>
+        <div class="fbody" id="fb1"><div class="fclip"><div class="fpad">
+          <figure class="pic"><img src="sanmiguelchurch.jpeg" alt="Church of St. Michael the Archangel with its bell tower" loading="lazy"><figcaption>The church and bell tower in the Poblacion</figcaption></figure>
+          <p>Built in the 1700s in the Spanish colonial style, the church in the Poblacion is home to one of only 14 Spanish-era pipe organs left in the Philippines. Its plaza is a favourite place to watch the sunset.</p>
+          <ul class="qf"><li><b>Where</b><span>Poblacion, town centre</span></li><li><b>Built</b><span>1700s, Spanish colonial</span></li><li><b>Organ</b><span>1 of 14 in the Philippines</span></li></ul>
+          <div class="maps"><button class="showmap" type="button" data-map="Church"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Show on map</button></div>
+        </div></div></div>
+      </article>
+
+      <!-- II -->
+      <article class="fact">
+        <h3 class="fh"><button class="fhead" type="button" aria-expanded="false" aria-controls="fb2">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20l6.5-11 4 6.5 3-4.5L22 20z"/><path d="M8.5 9l1.5 2.5"/></svg></span>
+          <span><span class="fno">No. II</span><span class="ftitle">Mount Lantoy</span><span class="teaser">A karst mountain of caves, forest and rare wildlife.</span></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button></h3>
+        <div class="fbody" id="fb2"><div class="fclip"><div class="fpad">
+          <figure class="pic"><img src="Lantoy-Mountain-Argao-Cebu.webp" alt="Green mountains and a winding dirt road at Mount Lantoy" loading="lazy"><figcaption>Forested ridges around Mount Lantoy</figcaption></figure>
+          <p>A karst mountain about 10 km inland that rises 593 m. Its forest, caves and trails are part of a Key Biodiversity Area where species found only on Cebu live.</p>
+          <ul class="qf"><li><b>Height</b><span>593 m</span></li><li><b>Distance</b><span>about 10 km inland</span></li><li><b>Status</b><span>Key Biodiversity Area</span></li></ul>
+          <div class="maps"><button class="showmap" type="button" data-map="Mount Lantoy"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Show on map</button></div>
+        </div></div></div>
+      </article>
+
+      <!-- III -->
+      <article class="fact">
+        <h3 class="fh"><button class="fhead" type="button" aria-expanded="false" aria-controls="fb3">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>
+          <span><span class="fno">No. III</span><span class="ftitle">The Legend of Maria Cacao</span><span class="teaser">The mountain spirit who gave Argao its cacao.</span></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button></h3>
+        <div class="fbody" id="fb3"><div class="fclip"><div class="fpad">
+          <figure class="pic"><img src="lgbt%20beach.jpg" alt="Mountain resort pool with a white carabao statue and a cave" loading="lazy"><figcaption>A cave and carabao statue in the mountains</figcaption></figure>
+          <p>Folklore says a diwata named Maria Cacao lives in a cave on Mount Lantoy, with a cacao plantation outside it. She is said to have given the cacao tree to the people of Argao.</p>
+          <ul class="qf"><li><b>Home</b><span>a cave on Mount Lantoy</span></li><li><b>Her gift</b><span>the cacao tree</span></li></ul>
+          <div class="maps"><button class="showmap" type="button" data-map="Mount Lantoy"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Show Mount Lantoy</button></div>
+        </div></div></div>
+      </article>
+
+      <!-- IV -->
+      <article class="fact">
+        <h3 class="fh"><button class="fhead" type="button" aria-expanded="false" aria-controls="fb4">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M5 20v-7h14v7M5 13c2-3 4-3 7 0 3-3 5-3 7 0M12 9V6"/></svg></span>
+          <span><span class="fno">No. IV</span><span class="ftitle">Torta and La Torta Festival</span><span class="teaser">The golden cake that made Argao famous.</span></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button></h3>
+        <div class="fbody" id="fb4"><div class="fclip"><div class="fpad">
+          <figure class="pic"><img src="torta.jfif" alt="Golden torta cakes topped with grated cheese" loading="lazy"><figcaption>Argao torta</figcaption></figure>
+          <p>Argao torta is a golden, crumbly cake inherited from Spanish times and leavened with tuba. The town celebrates it every 28 to 29 September, and it pairs well with hot sikwate.</p>
+          <ul class="qf"><li><b>Festival</b><span>28 to 29 September</span></li><li><b>Leavened with</b><span>tuba</span></li><li><b>Best with</b><span>hot sikwate</span></li></ul>
+        </div></div></div>
+      </article>
+
+      <!-- V -->
+      <article class="fact">
+        <h3 class="fh"><button class="fhead" type="button" aria-expanded="false" aria-controls="fb5">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22V12M12 12c-4 0-6-3-6-7 4 0 6 2.5 6 7 0-4.5 2-7 6-7 0 4-2 7-6 7z"/></svg></span>
+          <span><span class="fno">No. V</span><span class="ftitle">Nature Close to Town</span><span class="teaser">Giant trees, mountain views and skimboarding.</span></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button></h3>
+        <div class="fbody" id="fb5"><div class="fclip"><div class="fpad">
+          <figure class="pic"><img src="mahayahay%20beach.jfif" alt="Lifeguard tower on Mahayahay Beach" loading="lazy"><figcaption>Mahayahay Beach</figcaption></figure>
+          <p>Visit Argao Nature Park for giant trees, climb Mount Takliad (about 700 m) for wide views, or try skimboarding at Mahayahay Beach.</p>
+          <ul class="qf"><li><b>Park</b><span>Argao Nature Park</span></li><li><b>Climb</b><span>Mount Takliad, about 700 m</span></li><li><b>Beach</b><span>Mahayahay, skimboarding</span></li></ul>
+          <div class="maps">
+            <button class="showmap" type="button" data-map="Nature Park"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Nature Park</button>
+            <button class="showmap" type="button" data-map="Mount Takliad"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Mount Takliad</button>
+            <button class="showmap" type="button" data-map="Mahayahay Beach"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Mahayahay Beach</button>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- VI -->
+      <article class="fact">
+        <h3 class="fh"><button class="fhead" type="button" aria-expanded="false" aria-controls="fb6">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16M8 4v16M12 4v16M16 4v16"/></svg></span>
+          <span><span class="fno">No. VI</span><span class="ftitle">Local Crafts and Flavours</span><span class="teaser">Handwoven hablon and pure cacao tableya.</span></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button></h3>
+        <div class="fbody" id="fb6"><div class="fclip"><div class="fpad">
+          <div class="pic-pair">
+            <figure class="pic"><img src="polvoron.webp" alt="Wrapped polvoron from Argao" loading="lazy"><figcaption>Polvoron</figcaption></figure>
+            <figure class="pic"><img src="1-luyang.jpg" alt="Round golden cakes on a banana leaf" loading="lazy"><figcaption>Luyang</figcaption></figure>
+          </div>
+          <p>Look for hablon, the handwoven fabric that inspired the striped bands on this page, and for tableya, the tablets of pure cacao used to make rich hot chocolate.</p>
+          <ul class="qf"><li><b>Hablon</b><span>handwoven fabric</span></li><li><b>Tableya</b><span>pure cacao tablets</span></li></ul>
+        </div></div></div>
+      </article>
+
+    </div>
+    <p class="tip"><b>Before you hike:</b> stop by the Argao Tourism Office for a short briefing on safety and waste disposal, and to hire a local guide.</p>
+  </section>
+
+  <section class="mapsec" aria-labelledby="map-h">
+    <h2 id="map-h">Map of Argao</h2>
+    <p class="intro">Our top picks in Argao. Choose a place to fly to it, then tap the map to see how long it takes to get there.</p>
+
+    <h3 class="chips-label" id="picks-h">Top Picks</h3>
+    <div class="chips" role="group" aria-labelledby="picks-h">
+      <button class="chip" type="button" aria-pressed="true"  data-q="Argao, Cebu, Philippines" data-z="12" data-note="About 67 km south of Cebu City, roughly 2 hours by road.">Argao Town</button>
+      <button class="chip" type="button" aria-pressed="false" data-q="Saint Michael the Archangel Parish Church, Argao, Cebu" data-z="17" data-note="In the Poblacion, the town centre, so it is the same trip as Argao Town: roughly 2 hours from Cebu City.">Church</button>
+      <button class="chip" type="button" aria-pressed="false" data-q="Mount Lantoy, Argao, Cebu" data-z="13" data-note="About 10 km inland from the town, so add a local ride after you reach Argao.">Mount Lantoy</button>
+      <button class="chip" type="button" aria-pressed="false" data-q="Argao Nature Park, Argao, Cebu" data-z="16" data-note="Close to the town, so reach Argao first, then use the live time below for the last stretch.">Nature Park</button>
+      <button class="chip" type="button" aria-pressed="false" data-q="Mount Takliad, Argao, Cebu" data-z="13" data-note="A climb of about 700 m. Use the live time below to reach the starting point, then allow extra time for the hike.">Mount Takliad</button>
+      <button class="chip" type="button" aria-pressed="false" data-q="Mahayahay Beach, Argao, Cebu" data-z="15" data-note="On Argao's coast. Reach the town first, then use the live time below for the last stretch.">Mahayahay Beach</button>
+    </div>
+
+    <div class="mapframe">
+      <iframe id="argaomap" title="Interactive map of Argao, Cebu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Argao%2C%20Cebu%2C%20Philippines&z=12&output=embed"></iframe>
+      <button class="maptap" id="maptap" type="button" aria-label="Show how long it takes to get to this place">
+        <span>&#9201; Tap the map to see how long it takes to get here</span>
+      </button>
+    </div>
+
+    <div class="travel" id="travel" role="region" aria-live="polite" aria-label="Travel time" hidden>
+      <button class="tclose" id="tclose" type="button" aria-label="Close travel time">&times;</button>
+      <h3>Getting to <span id="tname">Argao Town</span></h3>
+      <p id="tnote"></p>
+      <p class="tlive">For the exact time from where you are now, choose how you will travel:</p>
+      <div class="tbtns">
+        <a id="tdrive"   href="#" target="_blank" rel="noopener noreferrer">By car</a>
+        <a id="ttransit" href="#" target="_blank" rel="noopener noreferrer">By bus or commute</a>
+        <a id="twalk"    href="#" target="_blank" rel="noopener noreferrer">On foot</a>
+      </div>
+      <p class="tsmall">Live times open in Google Maps from your current location and depend on traffic.</p>
+    </div>
+
+    <p class="mapnote">
+      <button class="travelbtn" id="travelbtn" type="button">&#9201; How long to get here?</button>
+      <a id="maplink" href="https://www.google.com/maps/search/?api=1&query=Argao%2C%20Cebu%2C%20Philippines" target="_blank" rel="noopener noreferrer">Open this place in Google Maps</a>
+    </p>
+  </section>
+
+  <div class="hablon" aria-hidden="true"></div>
+
+  <nav class="links" aria-label="Resources">
+    <a href="hyperlink.html" id="l-hyper"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Hyperlink</a>
+    <a href="video.html" id="l-video"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Video</a>
+    <a href="slide.html" id="l-slide"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg>Slide</a>
+    <a href="question.html" id="l-question"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .8-1 1.7M12 17h.01"/></svg>Question</a>
+    <a href="link%20of%20web.html" id="l-web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Link of Web</a>
+  </nav>
+
+  <footer>Argao, Cebu, Philippines</footer>
+</div></div>
+
+<script>
+/* Researcher cards: swipe, arrows, dots and flip */
+const tr=document.getElementById('track'),dots=document.getElementById('dots'),cards=[...document.querySelectorAll('.pcard')];
+cards.forEach((c,i)=>{
+  const d=document.createElement('button');d.type='button';d.className='dot';d.setAttribute('aria-label','Go to researcher '+(i+1));
+  d.addEventListener('click',()=>tr.scrollTo({left:i*tr.clientWidth}));dots.appendChild(d);
+  const flip=()=>{const f=c.classList.toggle('flipped');c.setAttribute('aria-pressed',String(f));};
+  c.addEventListener('click',flip);
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+});
+const mark=()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',String(i===j)));};
+tr.addEventListener('scroll',mark);mark();
+document.querySelector('.prev').addEventListener('click',()=>tr.scrollBy({left:-tr.clientWidth}));
+document.querySelector('.next').addEventListener('click',()=>tr.scrollBy({left:tr.clientWidth}));
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.pcard')){if(e.key==='ArrowRight')tr.scrollBy({left:tr.clientWidth});if(e.key==='ArrowLeft')tr.scrollBy({left:-tr.clientWidth});}});
+
+/* Map: top-pick buttons move the map, tapping it shows travel time */
+const mapFrame=document.getElementById('argaomap'),mapLink=document.getElementById('maplink'),chips=[...document.querySelectorAll('.chip')];
+const tap=document.getElementById('maptap'),tp=document.getElementById('travel'),
+      tName=document.getElementById('tname'),tNote=document.getElementById('tnote'),
+      tDrive=document.getElementById('tdrive'),tTransit=document.getElementById('ttransit'),tWalk=document.getElementById('twalk');
+let cur=chips[0];
+const dirs=(q,mode)=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode='+mode;
+function updTravel(){
+  tName.textContent=cur.textContent;
+  tNote.textContent=cur.dataset.note;
+  tDrive.href=dirs(cur.dataset.q,'driving');
+  tTransit.href=dirs(cur.dataset.q,'transit');
+  tWalk.href=dirs(cur.dataset.q,'walking');
+}
+function showTravel(){tp.hidden=false;tap.classList.add('off');updTravel();tp.scrollIntoView({behavior:'smooth',block:'nearest'});}
+tap.addEventListener('click',showTravel);
+document.getElementById('travelbtn').addEventListener('click',showTravel);
+document.getElementById('tclose').addEventListener('click',()=>{tp.hidden=true;tap.classList.remove('off');});
+chips.forEach(ch=>ch.addEventListener('click',()=>{
+  cur=ch;
+  const q=encodeURIComponent(ch.dataset.q);
+  mapFrame.src='https://www.google.com/maps?q='+q+'&z='+ch.dataset.z+'&output=embed';
+  mapLink.href='https://www.google.com/maps/search/?api=1&query='+q;
+  chips.forEach(c=>c.setAttribute('aria-pressed',String(c===ch)));
+  updTravel();
+}));
+updTravel();
+
+/* More About Argao: open/close plates, expand all, show on map */
+const plates=[...document.querySelectorAll('.fact')],expAll=document.getElementById('expall');
+const setOpen=(p,o)=>{p.classList.toggle('open',o);p.querySelector('.fhead').setAttribute('aria-expanded',String(o));};
+const syncBtn=()=>{expAll.textContent=plates.every(p=>p.classList.contains('open'))?'Collapse all':'Expand all';};
+plates.forEach(p=>p.querySelector('.fhead').addEventListener('click',()=>{setOpen(p,!p.classList.contains('open'));syncBtn();}));
+expAll.addEventListener('click',()=>{
+  const open=plates.some(p=>!p.classList.contains('open'));
+  plates.forEach(p=>setOpen(p,open));syncBtn();
+});
+document.querySelectorAll('.showmap').forEach(b=>b.addEventListener('click',()=>{
+  const chip=chips.find(c=>c.textContent.trim()===b.dataset.map);
+  if(chip){chip.click();document.getElementById('map-h').scrollIntoView({behavior:'smooth',block:'start'});}
+}));
+</script>
+</body>
+</html>

@@ -2,31 +2,110 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<title>Video – Argao, Cebu</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="extra.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<style>
+/* The framed box */
+.slotframe{border:3px double var(--ink);padding:6px;background:#f6ecd0;box-shadow:5px 5px 0 rgba(59,42,26,.35)}
+.slot{position:relative;aspect-ratio:16/9;border:1px solid var(--ink);background:rgba(228,209,166,.55);display:grid;place-items:center;text-align:center;overflow:hidden}
+.slot iframe,.slot video,.slot img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
+.slot .empty{padding:1rem;font-style:italic}
+.slot .empty b{display:block;font-family:'IM Fell English SC',serif;font-weight:400;letter-spacing:.15em;color:var(--blood);font-size:1.3rem;margin-bottom:.3rem}
+.slotcap{text-align:center;font-style:italic;margin:.8rem 0 0}
+
+/* Video cards */
+.vlist-title{font-family:'IM Fell English SC',serif;font-weight:400;letter-spacing:.15em;color:var(--blood);text-align:center;font-size:1.3rem;margin:1.6rem 0 .8rem}
+.vgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.vcard{display:block;color:inherit;text-decoration:none;background:#f6ecd0;border:1px solid var(--ink);box-shadow:3px 4px 0 rgba(59,42,26,.25);transition:transform .2s,box-shadow .2s,border-color .2s}
+.vcard:hover{transform:translateY(-3px);box-shadow:5px 8px 0 rgba(122,46,34,.28);border-color:var(--blood)}
+.vcard:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.vthumb{position:relative;display:block;padding:6px 6px 0}
+.vthumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--ink);filter:sepia(.25)}
+.vplay{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(59,42,26,.82);border:2px solid var(--gold);display:grid;place-items:center;transition:background .2s}
+.vplay::before{content:"";margin-left:4px;border-left:16px solid var(--paper);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.vcard:hover .vplay{background:var(--blood)}
+.vtext{display:block;padding:.6rem .9rem .9rem}
+.vtext b{display:block;font-family:'IM Fell English SC',serif;font-weight:400;letter-spacing:.04em;color:var(--blood);font-size:1.05rem;line-height:1.3}
+.vtext span{display:block;font-size:.95rem;font-style:italic;line-height:1.4}
+.vtext small{display:block;margin-top:.3rem;font-size:.85rem;letter-spacing:.08em;color:var(--gold);font-family:'IM Fell English SC',serif}
+.credit{font-size:.95rem;font-style:italic;text-align:center;margin-top:1.4rem}
+@media(max-width:620px){.vgrid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<main class="wrap">
-  <div id="top"></div>
-  <section class="sheet">
-    <h2 class="t">Video</h2>
+<div class="sheet"><div class="sheet-in">
+  <header>
+    <p class="kicker">Watch</p>
+    <h1>Video</h1>
+    <p class="sub">A look at the heritage and culture of Argao</p>
+    <div class="hablon" aria-hidden="true"></div>
+  </header>
 
-    <!-- inline style overrides the old placeholder box styling -->
-    <div style="width:100%;">
-      <iframe
-        src="https://player.vimeo.com/video/1257215700"
-        title="Presentation video"
-        style="width:100%; aspect-ratio:16/9; border:0; display:block;"
-        allow="autoplay; fullscreen; picture-in-picture"
-        allowfullscreen></iframe>
+  <!-- ========== THE BOX: put your own content inside <div class="slot"> ========== -->
+  <div class="slotframe">
+    <div class="slot">
+
+      <!-- Placeholder: delete this block when you add something -->
+      <div class="empty"><b>ppt video</b>123</div>
+
+      <!-- OPTION A: a YouTube video. Remove the comment marks and replace VIDEO_ID
+      <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0" title="Argao video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      -->
+
+      <!-- OPTION B: a video file saved in this folder (mp4). Replace the file name
+      <video controls preload="metadata"><source src="myvideo.mp4" type="video/mp4"></video>
+      -->
+
+      <!-- OPTION C: an image saved in this folder (jpg or png). Replace the file name
+      <img src="myphoto.jpg" alt="Describe the picture">
+      -->
+
     </div>
+  </div>
+  <p class="slotcap">3mins</p>
+  <!-- ============================================================================ -->
 
-    <p class="note">Watch the video for my PPT presentation.</p>
-  </section>
-</main>
-<script src="site.js"></script>
+  <h2 class="vlist-title">More videos about Argao</h2>
+  <ul class="vgrid">
+
+    <li><a class="vcard" href="https://www.youtube.com/watch?v=QQxVu1YMZdY" target="_blank" rel="noopener noreferrer">
+      <span class="vthumb"><img src="https://img.youtube.com/vi/QQxVu1YMZdY/mqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+      <span class="vtext"><b>Welcome to ARGAO, Cebu</b><span>A tour of the town and its church</span><small>WATCH ON YOUTUBE &rarr;</small></span>
+    </a></li>
+
+    <li><a class="vcard" href="https://www.youtube.com/watch?v=g0tSVPNYG0g" target="_blank" rel="noopener noreferrer">
+      <span class="vthumb"><img src="https://img.youtube.com/vi/g0tSVPNYG0g/mqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+      <span class="vtext"><b>Quick Tour: Historical Place</b><span>A short tour of a historical site in Argao</span><small>WATCH ON YOUTUBE &rarr;</small></span>
+    </a></li>
+
+    <li><a class="vcard" href="https://www.youtube.com/watch?v=KT73fsrHxeA" target="_blank" rel="noopener noreferrer">
+      <span class="vthumb"><img src="https://img.youtube.com/vi/KT73fsrHxeA/mqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+      <span class="vtext"><b>Argao Market and St. Michael Church</b><span>Exploring the town, starting at the church grounds</span><small>WATCH ON YOUTUBE &rarr;</small></span>
+    </a></li>
+
+    <li><a class="vcard" href="https://www.youtube.com/watch?v=Riv8D0Wvj4E" target="_blank" rel="noopener noreferrer">
+      <span class="vthumb"><img src="https://img.youtube.com/vi/Riv8D0Wvj4E/mqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+      <span class="vtext"><b>Fiesta Bonanza in Argao</b><span>How the town celebrates its annual fiesta</span><small>WATCH ON YOUTUBE &rarr;</small></span>
+    </a></li>
+
+    <li><a class="vcard" href="https://www.youtube.com/watch?v=u3u6Resbgus" target="_blank" rel="noopener noreferrer">
+      <span class="vthumb"><img src="https://img.youtube.com/vi/u3u6Resbgus/mqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+      <span class="vtext"><b>Ka Treasure Water Terraces</b><span>A travel vlog to a newer attraction in Argao</span><small>WATCH ON YOUTUBE &rarr;</small></span>
+    </a></li>
+
+    <li><a class="vcard" href="https://www.youtube.com/watch?v=w3dSsh8j-H0" target="_blank" rel="noopener noreferrer">
+      <span class="vthumb"><img src="https://img.youtube.com/vi/w3dSsh8j-H0/mqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"></span></span>
+      <span class="vtext"><b>Cebu Island Road Trip, Part 3</b><span>Stops in Santander, Argao and Carmen</span><small>WATCH ON YOUTUBE &rarr;</small></span>
+    </a></li>
+
+  </ul>
+
+  <p class="credit">These videos belong to their original creators on YouTube.</p>
+
+  <a class="back" href="index.html">Back to Home</a>
+</div></div>
 </body>
 </html>

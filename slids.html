@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<main class="wrap">
+<div id="top"></div>
+<section class="sheet">
+  <div class="bar">
+    <h2 class="t">Slides</h2>
+    <a class="btn" href="slides.pdf" download="Contemporary-AI-slides.pdf">Download PDF</a>
+  </div>
+  <div class="slide pic" id="sl" aria-live="polite"></div>
+  <div class="ctl">
+    <button id="pv" type="button">Previous</button>
+    <span class="note" id="ct"></span>
+    <button id="nx" type="button">Next</button>
+  </div>
+</section>
+</main>
+<script src="site.js"></script>
+<script>
+(function () {
+  var ALT = [
+   "Title slide: Evolution, Scaling, and Governance of Contemporary AI, a systematic research synthesis",
+   "Background: more than 72% of enterprises adopt generative and predictive AI (Stanford HAI, 2025)",
+   "Three paradigms of AI evolution: symbolic AI 1956 to 1980s, statistical ML 1990s to 2011, foundation models 2012 onward",
+   "Core research questions and scope: generalization, compute economics, architectural sparsity, epistemic reliability, adaptive governance",
+   "Input-Process-Output research model: multimodal corpora and benchmarks, longitudinal synthesis, verification boundaries and governance frameworks",
+   "Sparse Mixture-of-Experts: over 1 trillion stored parameters, 2 to 8 active experts per token, 30 to 70 billion active FLOP footprint",
+   "Pre-training scaling with static weights versus test-time reasoning with dynamic deliberation",
+   "Table of five benchmarks: MMLU-Pro, GPQA Diamond, SWE-bench, ARC-AGI and MMMU with domain, driver and trajectory",
+   "Mitigating externalities: recommendations for AI researchers, policymakers, infrastructure operators and enterprise adopters",
+   "Conclusion: aligning frontier scale with formal verification and adaptive governance"
+  ];
+  var cur = 0,
+      sl = document.getElementById("sl"),
+      pv = document.getElementById("pv"),
+      nx = document.getElementById("nx"),
+      ct = document.getElementById("ct");
+
+  // Images sit next to this HTML file, so there is no "slides/" folder in the path.
+  function path(k) { return "slide-" + (k < 9 ? "0" : "") + (k + 1) + ".png"; }
+
+  ALT.forEach(function (a, k) { var p = new Image(); p.src = path(k); });
+
+  function render() {
+    var img = document.createElement("img");
+    img.alt = ALT[cur];
+    img.onerror = function () {
+      sl.textContent = "Could not load " + path(cur) + ". Check that the file exists next to this page with this exact name.";
+    };
+    img.src = path(cur);
+    sl.textContent = "";
+    sl.appendChild(img);
+    ct.textContent = (cur + 1) + " of " + ALT.length;
+    pv.disabled = cur === 0;
+    nx.disabled = cur === ALT.length - 1;
+  }
+
+  pv.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+  nx.addEventListener("click", function () { if (cur < ALT.length - 1) { cur++; render(); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") nx.click();
+    if (e.key === "ArrowLeft") pv.click();
+  });
+
+  var x0 = null;
+  sl.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  sl.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (dx < -40) nx.click(); else if (dx > 40) pv.click();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

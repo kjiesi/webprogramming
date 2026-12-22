@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contemporary AI</title>
+<meta name="description" content="A systematic synthesis of the architecture, scaling dynamics and governance of contemporary artificial intelligence, 2012 to 2026.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E">
+</head>
+<body data-home>
+<main class="wrap">
+<div id="top"></div>
+<section class="sheet">
+  <h2 class="t">The paper at a glance</h2>
+  <div class="stats">
+    <div class="stat"><b data-n="72" data-s="%+">0</b><span>enterprise AI adoption, past 72% (<a href="hyperlink.html#ref-hai-2025">Stanford HAI, 2025</a>)</span></div>
+    <div class="stat"><b>$2.6–4.4T</b><span>added to the global economy yearly (<a href="hyperlink.html#ref-mckinsey-2024">McKinsey, 2024</a>)</span></div>
+    <div class="stat"><b data-n="2" data-s="×">0</b><span>data center power demand by 2030 (<a href="hyperlink.html#ref-iea-2025">IEA, 2025</a>)</span></div>
+    <div class="stat"><b>10<sup>25</sup></b><span>FLOP trigger in the EU AI Act</span></div>
+  </div>
+
+  <h3>From rules to foundation models</h3>
+  <div class="tl">
+    <div><b>1956</b><span>Dartmouth: symbolic AI begins</span></div>
+    <div><b>2012</b><span>AlexNet cuts top-5 error from 26.2% to 15.3%</span></div>
+    <div><b>2017</b><span>Transformer introduces self-attention</span></div>
+    <div><b>2020</b><span>GPT-3 and the scaling laws</span></div>
+    <div><b>2022</b><span>Chinchilla and RLHF</span></div>
+    <div><b>2024</b><span>Test-time compute and RLVR</span></div>
+  </div>
+
+  <h3>Scaling laws</h3>
+  <div class="viz" data-viz="scaling" role="img" aria-label="Animated log-log plot: loss falls as a straight line as compute grows"></div>
+  <p class="note">Loss falls predictably as compute, parameters and data grow (<a href="hyperlink.html#ref-kaplan-2020">Kaplan et al., 2020</a>; <a href="hyperlink.html#ref-hoffmann-2022">Hoffmann et al., 2022</a>). Illustration of the idea, not measured data.</p>
+
+  <h3>Attention</h3>
+  <div class="viz" data-viz="attention" role="img" aria-label="Animated attention grid with a scanning row"></div>
+
+  <h3>Benchmarks the paper reviews</h3>
+  <div class="chips">
+    <span><b>MMLU-Pro</b> near saturation</span>
+    <span><b>GPQA</b> beats non-specialist humans</span>
+    <span><b>SWE-bench</b> rapid gains</span>
+    <span><b>ARC-AGI</b> still a differentiator</span>
+    <span><b>MMMU</b> weak on fine spatial tasks</span>
+  </div>
+
+  <h3>Conceptual framework: input, process, output</h3>
+  <div class="ipo">
+    <div><b>INPUT</b><ul><li>Multi-trillion-token corpora</li><li>GPU/TPU compute (C ≈ 6ND)</li><li>Transformer and MoE designs; SFT, RLHF, DPO, RLVR</li><li>Benchmarks and policy texts</li></ul></div>
+    <div><b>PROCESS</b><ul><li>Literature and archival synthesis, 2012–2026</li><li>Dense vs. sparse efficiency; pre-training vs. test-time gains</li><li>Probabilistic outputs vs. formal verifiers</li><li>Externality and governance mapping</li></ul></div>
+    <div><b>OUTPUT</b><ul><li>Unified model of pre-training and inference scaling</li><li>Taxonomy of epistemic, environmental and labor risks</li><li>Policy and technical recommendations</li></ul></div>
+  </div>
+
+  <h3>What the paper recommends</h3>
+  <div class="recs">
+    <div><b>Researchers</b><p>Neuro-symbolic systems with formal verifiers, interpretability audits, and data provenance filtering.</p></div>
+    <div><b>Technology firms</b><p>Efficient MoE routing and zero-carbon energy with closed-loop cooling.</p></div>
+    <div><b>Policymakers</b><p>Capability-based audits instead of fixed FLOP limits, plus AI Safety Institute coordination.</p></div>
+    <div><b>Enterprises</b><p>Human-in-the-loop checks aligned with NIST AI RMF in medical, legal and financial decisions.</p></div>
+  </div>
+</section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

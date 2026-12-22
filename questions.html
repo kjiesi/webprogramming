@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E">
+<style>
+/* Quiz styles: inherit your page's text color and font, so they follow your theme. Move these into extra.css if you prefer. */
+#quiz .qmeta{display:flex;justify-content:space-between;gap:1rem;margin:0 0 .75rem;font-size:.95em;opacity:.8}
+#quiz .qbar{height:4px;border-radius:2px;background:rgba(128,128,128,.25);margin:0 0 1.25rem;overflow:hidden}
+#quiz .qbar>span{display:block;height:100%;width:0;background:currentColor;opacity:.6;transition:width .25s ease}
+#quiz .qprompt{margin:0 0 1rem;font-weight:600;line-height:1.4}
+#quiz .qopts{display:grid;gap:.6rem;margin:0;padding:0;list-style:none}
+#quiz .qopt{display:block;width:100%;text-align:left;font:inherit;color:inherit;line-height:1.4;padding:.75rem .9rem;border:1.5px solid rgba(128,128,128,.4);border-radius:8px;background:transparent;cursor:pointer}
+#quiz .qopt:hover:not(:disabled){border-color:currentColor}
+#quiz .qopt:focus-visible,#quiz .qbtn:focus-visible{outline:3px solid #2b6fd6;outline-offset:2px}
+#quiz .qopt:disabled{cursor:default}
+#quiz .qopt.right{border-color:#2e8b57;background:rgba(46,139,87,.16)}
+#quiz .qopt.wrong{border-color:#c0392b;background:rgba(192,57,43,.14)}
+#quiz .qfb{margin:1rem 0 0;padding:.75rem .9rem;border-left:4px solid rgba(128,128,128,.5);line-height:1.5}
+#quiz .qfb.right{border-left-color:#2e8b57}
+#quiz .qfb.wrong{border-left-color:#c0392b}
+#quiz .qbtn{font:inherit;color:inherit;margin-top:1rem;padding:.6rem 1.1rem;border:1.5px solid currentColor;border-radius:8px;background:transparent;cursor:pointer}
+#quiz .qscore{font-size:1.6em;font-weight:700;margin:.25rem 0 .5rem}
+@media (prefers-reduced-motion:reduce){#quiz .qbar>span{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div id="top"></div>
+<section class="sheet">
+  <h2 class="t">Questions</h2>
+  <p class="note">Tap a question to see the paper’s answer.</p>
+  <details><summary>1. Why do foundation models generalize better than earlier symbolic and statistical approaches?</summary><p>They learn representations from raw data through self-supervision, so they skip hand-built rules and features. Once scale passes critical thresholds, in-context learning lets one model transfer to new tasks without redesign.</p><div class="viz" data-viz="attention" role="img" aria-label="Animated attention grid"></div></details>
+  <details><summary>2. What does scaling gain, and what does it cost?</summary><p>Pre-training shows diminishing returns, so frontier systems add test-time compute with verifiable rewards. Pre-training strains power grids and freshwater supplies, while test-time compute adds a per-query electricity cost that grows with reasoning length.</p><div class="viz" data-viz="scaling" role="img" aria-label="Animated scaling plot"></div></details>
+  <details><summary>3. How does Sparse Mixture-of-Experts balance capacity and efficiency?</summary><p>A router activates only the top few experts per token, so a model with over a trillion total parameters can run at the compute of a 30 to 70 billion parameter dense model.</p><div class="viz" data-viz="moe" role="img" aria-label="Animated router sending tokens to two of six experts"></div></details>
+  <details><summary>4. How reliable are probabilistic outputs compared with formal verification?</summary><p>Reliable when coupled with deterministic verifiers such as unit tests and proof checkers, as in code and math. Open-ended domains like legal drafting or diagnosis stay exposed to hallucination and model collapse.</p></details>
+  <details><summary>5. Why does AI need international governance?</summary><p>Opacity, hallucination, and energy use are negative externalities borne by the public. Static FLOP thresholds are porous, so capability-based and deployment-context rules keep pace better.</p></details>
+</section>
+
+<section class="sheet" id="quiz" aria-labelledby="quiz-title">
+  <h2 class="t" id="quiz-title">Check your understanding</h2>
+  <p class="note">Eight multiple-choice questions on the paper. Pick an answer to see the explanation.</p>
+  <div id="quiz-root"></div>
+</section>
+</main>
+
+<script>
+(function () {
+  var Q = [
+    { q: "According to Hoffmann et al. (2022), how should parameters and training tokens scale for compute-optimal pre-training under a fixed budget?",
+      o: ["Parameters and tokens scale in roughly equal proportion", "Parameters scale much faster than tokens at every budget", "Tokens scale much faster than parameters at every budget", "Neither one matters because loss depends on compute alone"],
+      e: "The Chinchilla experiments showed many models were undertrained. For a budget approximated by C ≈ 6ND, parameters (N) and tokens (D) should grow in roughly equal proportion." },
+    { q: "What reduction in top-5 classification error did AlexNet achieve on ImageNet in 2012?",
+      o: ["From 26.2% down to 15.3%", "From 36.2% down to 25.3%", "From 15.3% down to 5.1%", "From 31.2% down to 18.7% in total"],
+      e: "Krizhevsky et al. (2012) trained an eight-layer CNN on GPUs and cut top-5 error from 26.2% to 15.3%, showing deep models could learn features from raw pixels." },
+    { q: "In a Sparse Mixture-of-Experts layer, what does the gating router do for each token?",
+      o: ["Activates a small top-k subset of expert networks", "Activates every expert network and averages their outputs equally", "Activates a single shared dense network for all tokens", "Activates experts only in training and none at inference"],
+      e: "The router sends each token to only k experts (typically 2 to 8). Total capacity is decoupled from the active FLOPs per token." },
+    { q: "What distinguishes Direct Preference Optimization (DPO) from PPO-based RLHF?",
+      o: ["It optimizes a closed-form loss on preference pairs without a reward model", "It optimizes a verifier loss on unit tests without any human data", "It optimizes a KL penalty on demonstrations without preference pairs", "It optimizes a policy through online sampling against a separately trained reward model"],
+      e: "Rafailov et al. (2023) reparameterized the RLHF objective into a binary cross-entropy loss over preference pairs, removing the explicit reward model and online sampling." },
+    { q: "How does the paper define superposition in neural networks?",
+      o: ["A network storing more features than neurons as non-orthogonal directions", "A network storing one feature per neuron as orthogonal directions", "A network storing features only in the final output layer weights", "A network duplicating each feature across several layers to stabilize training"],
+      e: "Superposition makes individual neurons polysemantic. Sparse Autoencoders can decompose these activations into monosemantic feature directions." },
+    { q: "Why do RLVR-trained models improve so sharply on SWE-bench Verified?",
+      o: ["Deterministic unit tests give them reliable signals to detect errors and backtrack", "Human raters score each patch to give them a reliable preference signal", "Larger dense parameter counts give them memorized solutions to known bugs", "Recursive synthetic training data gives them an ever-growing supply of fresh bug fixes"],
+      e: "Probabilistic generation becomes far more reliable when coupled with deterministic external verifiers such as unit tests and proof checkers." },
+    { q: "According to Shumailov et al. (2024), what disappears first when models are recursively trained on their predecessors’ outputs?",
+      o: ["Low-probability tail events in the output distribution", "High-probability common events in the output distribution", "Unused expert sub-networks in the model architecture", "Training loss on the original human-written data set overall"],
+      e: "Errors compound across generations. The tails vanish first, and the model converges toward a narrow, homogenized distribution." },
+    { q: "What does the paper conclude about static compute thresholds, such as the 10^25 FLOPs trigger in the EU AI Act?",
+      o: ["Efficiency gains let smaller models reach frontier capability below the threshold", "Efficiency gains make the threshold stricter as frontier models become cheaper to train", "Test-time compute makes any threshold unnecessary for deployed models", "Capability evaluations are less reliable than a fixed compute trigger"],
+      e: "MoE sparsity and test-time compute let smaller models show high-risk capabilities below the trigger, so the paper recommends capability-based, deployment-context regulation." }
+  ];
+  // In each question, the first option is the correct one; options are shuffled on display.
+
+  var root = document.getElementById("quiz-root");
+  var i = 0, score = 0;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function shuffle(a) {
+    for (var k = a.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = a[k]; a[k] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function showQuestion() {
+    root.textContent = "";
+    var item = Q[i];
+
+    var meta = el("div", "qmeta");
+    meta.appendChild(el("span", null, "Question " + (i + 1) + " of " + Q.length));
+    meta.appendChild(el("span", null, "Score: " + score));
+    root.appendChild(meta);
+
+    var bar = el("div", "qbar");
+    var fill = el("span");
+    fill.style.width = (i / Q.length * 100) + "%";
+    bar.appendChild(fill);
+    root.appendChild(bar);
+
+    root.appendChild(el("p", "qprompt", item.q));
+
+    var list = el("ul", "qopts");
+    var buttons = [];
+    var opts = shuffle(item.o.map(function (t, k) { return { t: t, ok: k === 0 }; }));
+    var fb = el("div");
+    fb.setAttribute("aria-live", "polite");
+
+    opts.forEach(function (opt) {
+      var li = el("li");
+      var b = el("button", "qopt", opt.t);
+      b.type = "button";
+      b.addEventListener("click", function () { answer(opt, b); });
+      buttons.push({ b: b, ok: opt.ok });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    root.appendChild(list);
+    root.appendChild(fb);
+
+    function answer(opt, btn) {
+      buttons.forEach(function (x) {
+        x.b.disabled = true;
+        if (x.ok) x.b.classList.add("right");
+      });
+      if (opt.ok) score++; else btn.classList.add("wrong");
+      var box = el("div", "qfb " + (opt.ok ? "right" : "wrong"));
+      box.appendChild(el("strong", null, opt.ok ? "Correct. " : "Not quite. "));
+      box.appendChild(document.createTextNode(item.e));
+      fb.appendChild(box);
+      var next = el("button", "qbtn", i + 1 < Q.length ? "Next question" : "See results");
+      next.type = "button";
+      next.addEventListener("click", function () { i++; i < Q.length ? showQuestion() : showResults(); });
+      fb.appendChild(next);
+      next.focus();
+    }
+  }
+
+  function showResults() {
+    root.textContent = "";
+    root.appendChild(el("p", "qscore", score + " of " + Q.length + " correct"));
+    var pct = score / Q.length;
+    root.appendChild(el("p", null, pct === 1 ? "Perfect score. You have the paper’s main arguments down."
+      : pct >= 0.6 ? "Solid grasp. Review the explanations for the ones you missed."
+      : "Worth another pass through the paper, then try again."));
+    var again = el("button", "qbtn", "Retake quiz");
+    again.type = "button";
+    again.addEventListener("click", function () { i = 0; score = 0; showQuestion(); });
+    root.appendChild(again);
+  }
+
+  showQuestion();
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
